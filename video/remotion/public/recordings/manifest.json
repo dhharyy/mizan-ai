@@ -1,0 +1,279 @@
+{
+  "clips": {
+    "api_raw": {
+      "file": "api_raw.webm",
+      "recorded_at": "2026-12-01T14:32:27.326Z",
+      "wall_seconds": 12.022,
+      "marks": [],
+      "cuts": []
+    },
+    "dashboard_tour": {
+      "file": "dashboard_tour.webm",
+      "recorded_at": "2026-12-01T14:45:35.367Z",
+      "wall_seconds": 24.515,
+      "marks": [
+        {
+          "t": 7.989,
+          "label": "pill"
+        },
+        {
+          "t": 18.079,
+          "label": "ledger"
+        }
+      ],
+      "cuts": []
+    },
+    "s1_logging": {
+      "file": "s1_logging.webm",
+      "recorded_at": "2026-12-01T14:45:59.986Z",
+      "wall_seconds": 22.816,
+      "marks": [
+        {
+          "t": 8.129,
+          "label": "send",
+          "text": "I spent 150 SAR on groceries today."
+        },
+        {
+          "t": 8.915,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 153,
+            "w": 391,
+            "h": 276
+          },
+          "text": "Saved 150.00 SAR for groceries under Food › Groceries.\n\nSpent so far this month: 150.00 SAR."
+        },
+        {
+          "t": 16.623,
+          "label": "send",
+          "text": "صرفت 75 ريال على البنزين اليوم."
+        },
+        {
+          "t": 17.718,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 504,
+            "w": 391,
+            "h": 276
+          },
+          "text": "تم تسجيل 75.00 ريال (البنزين) ضمن المواصلات › الوقود.\n\nمصروفات هذا الشهر حتى الآن: 225.00 ريال."
+        }
+      ],
+      "cuts": []
+    },
+    "s1_clarify": {
+      "file": "s1_clarify.webm",
+      "recorded_at": "2026-12-01T14:46:22.918Z",
+      "wall_seconds": 17.781,
+      "marks": [
+        {
+          "t": 7.753,
+          "label": "send",
+          "text": "I bought coffee today."
+        },
+        {
+          "t": 8.224,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 153,
+            "w": 391,
+            "h": 55
+          },
+          "text": "How much did you spend on coffee?"
+        },
+        {
+          "t": 12.669,
+          "label": "send",
+          "text": "18"
+        },
+        {
+          "t": 13.431,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 283,
+            "w": 391,
+            "h": 276
+          },
+          "text": "Saved 18.00 SAR for coffee under Food › Coffee & Snacks.\n\nSpent so far this month: 243.00 SAR."
+        }
+      ],
+      "cuts": []
+    },
+    "fx_demo": {
+      "file": "fx_demo.webm",
+      "recorded_at": "2026-12-01T14:46:40.831Z",
+      "wall_seconds": 25.797,
+      "marks": [
+        {
+          "t": 8.431,
+          "label": "send",
+          "text": "How much is 250 USD in riyals?"
+        },
+        {
+          "t": 9.227,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 153,
+            "w": 391,
+            "h": 274
+          },
+          "text": "250.00 USD = 937.50 SAR, using the live rate 1 USD = 3.7500 SAR (updated Tue, 01 Dec 2026 00:02:31 UTC)."
+        },
+        {
+          "t": 18.332,
+          "label": "send",
+          "text": "I paid 120 USD for an online course today."
+        },
+        {
+          "t": 19.778,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 459,
+            "w": 391,
+            "h": 495
+          },
+          "text": "Converted 120.00 USD at the live rate of 3.7500 → 450.00 SAR, and saved it under Education › Courses.\n\nSpent so far this month: 693.00 SAR."
+        }
+      ],
+      "cuts": []
+    },
+    "s2_questions": {
+      "file": "s2_questions.webm",
+      "recorded_at": "2026-12-01T14:47:06.725Z",
+      "wall_seconds": 29.438,
+      "marks": [
+        {
+          "t": 8.908,
+          "label": "send",
+          "text": "How much did I spend this month?"
+        },
+        {
+          "t": 9.686,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 153,
+            "w": 391,
+            "h": 326
+          },
+          "text": "So far in December 2026 you spent 693.00 SAR and received 0.00 SAR. Biggest categories: Education 450.00, Food 168.00, Transportation 75.00."
+        },
+        {
+          "t": 17.006,
+          "label": "send",
+          "text": "Show my expenses by category."
+        },
+        {
+          "t": 18.12,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 554,
+            "w": 391,
+            "h": 359
+          },
+          "text": "Your expenses by category for December 2026:\n\nEducation: 450.00 SAR (65%)\nFood: 168.00 SAR (24%)\nTransportation: 75.00 SAR (11%)"
+        },
+        {
+          "t": 23.088,
+          "label": "trace",
+          "box": {
+            "x": 1509,
+            "y": 554,
+            "w": 391,
+            "h": 436
+          }
+        }
+      ],
+      "cuts": []
+    },
+    "s2_report": {
+      "file": "s2_report.webm",
+      "recorded_at": "2026-12-01T14:47:36.260Z",
+      "wall_seconds": 29.639,
+      "marks": [
+        {
+          "t": 8.991,
+          "label": "send",
+          "text": "I spent 900 SAR on groceries today."
+        },
+        {
+          "t": 9.791,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 153,
+            "w": 391,
+            "h": 399
+          },
+          "text": "Saved 900.00 SAR for groceries under Food › Groceries.\n\nHeads-up: 900 SAR on Food is 12.2x your usual Food expense (median 74 SAR over the last 120 days).\n\nSpent so far this month: 1,593.00 SAR."
+        },
+        {
+          "t": 17.445,
+          "label": "send",
+          "text": "Generate my monthly report."
+        },
+        {
+          "t": 18.566,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 626,
+            "w": 391,
+            "h": 255
+          },
+          "text": "Here's your report for December 2026: income 0.00 SAR, spending 1,593.00 SAR, savings rate n/a. I found 1 unusual item. Open the full report for details."
+        },
+        {
+          "t": 22.851,
+          "label": "report"
+        }
+      ],
+      "cuts": []
+    },
+    "s2_delete": {
+      "file": "s2_delete.webm",
+      "recorded_at": "2026-12-01T14:48:06.001Z",
+      "wall_seconds": 22.655,
+      "marks": [
+        {
+          "t": 10.927,
+          "label": "send",
+          "text": "Delete the 900 SAR grocery transaction from today, it was a mistake."
+        },
+        {
+          "t": 12.057,
+          "label": "reply",
+          "box": {
+            "x": 1509,
+            "y": 176,
+            "w": 391,
+            "h": 349
+          },
+          "text": "I found MZ-VBCKLC: Groceries, 900.00 SAR on 2026-12-01. Nothing is deleted yet. Press Confirm to delete it, or Keep."
+        },
+        {
+          "t": 17.963,
+          "label": "confirm"
+        },
+        {
+          "t": 18.813,
+          "label": "deleted",
+          "box": {
+            "x": 1509,
+            "y": 600,
+            "w": 391,
+            "h": 170
+          }
+        }
+      ],
+      "cuts": []
+    }
+  }
+}

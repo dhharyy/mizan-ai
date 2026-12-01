@@ -1,0 +1,129 @@
+GEMINI TEXT-TO-SPEECH PROMPT - Mizan AI demo narration
+=======================================================
+
+HOW TO USE
+- Google AI Studio -> "Generate speech" (model: a Gemini TTS model, e.g. gemini-2.5-pro-preview-tts
+  or gemini-2.5-flash-preview-tts - use whichever TTS model your account lists).
+- Mode: Single-speaker. Suggested voice: "Iapetus" (clear) - alternatives: "Charon" (informative),
+  "Achird" (friendly). Pick one and use the SAME voice for every scene.
+- Generate ONE AUDIO FILE PER SCENE (paste the style block + one scene's text each time).
+  Save them as scene01.wav ... scene16.wav. Per-scene files make it easy to sync each scene exactly.
+- Do not change the wording; the subtitles are generated from this text.
+
+STYLE INSTRUCTIONS (paste this above each scene's text)
+-------------------------------------------------------
+Read the following as a university student presenting his own project to classmates and a
+professor. Voice: natural young adult male, clear standard English pronunciation, calm and
+confident. Speaking speed: moderate, a little slower than normal conversation. Tone: friendly,
+genuine and conversational - like explaining something you built and are proud of, NOT an
+advertisement, no hype, no exaggerated excitement, no radio-announcer voice.
+Pause naturally at full stops. Where you see "...", pause briefly (about one second).
+Where a new paragraph starts, pause a little longer. A word between *asterisks* gets light,
+natural stress (never read the asterisks aloud).
+Pronounce: "Mizan" as MEE-zahn; "Gemini" as JEM-in-eye; "SAR" as "S-A-R" or "riyals" as written;
+"FastAPI" as "fast A-P-I"; ".env" as "dot env". Read the Arabic sentence in Scene 8 in natural
+Modern Standard Arabic, then continue in English.
+
+
+===== SCENE 1 - Intro =====
+Hi, and welcome. ... This is Mizan AI, your intelligent personal finance agent.
+"Mizan" means "balance" in Arabic.
+
+===== SCENE 2 - The problem =====
+Why build this? ... Most people know they should track their spending, but very few do.
+Typing a category and a date for every coffee gets boring, and a simple question like
+"how much did I spend on food?" needs formulas.
+Many people here also mix Arabic and English, and sometimes pay in other currencies.
+With Mizan, you write one normal sentence, and the agent does the rest.
+
+===== SCENE 3 - AI platform and Demo Mode =====
+The agent is designed to run on Google Gemini, for three reasons.
+It supports function calling, so it can choose a tool and fill in the details while my code
+does the real work. ... It understands Arabic well. ... And it needs only one free API key.
+For this recording, I'm using Mizan's Demo Mode, which runs without any key.
+In Demo Mode, a scripted engine plays the role of the AI, so the replies are predefined.
+Everything after that is real: the tools, the saved data, and the exchange-rate API.
+
+===== SCENE 4 - Architecture and configuration =====
+Here's the architecture.
+The web interface talks to a small Python server.
+For each message, the server gives the AI engine the instructions, the conversation, and ten
+tools. ... The engine picks a tool, and my code runs it, either on the local ledger, or by calling
+the exchange-rate API. The result goes back to the engine, which writes the reply.
+With a Gemini key, Gemini is the engine. Without one, Demo Mode is used, and the rest of the system stays the same.
+
+===== SCENE 5 - System prompt and agent logic =====
+This is the system prompt. It gives the agent its role, a finance agent for a user in
+Saudi Arabia, using SAR.
+The rules are simple: never invent numbers, ask when the amount is missing, reply in the
+user's language, and never make up an exchange rate.
+The important rules are also checked in code. ... Before saving, the code makes sure the
+amount came from the user, or from a live conversion. ... And the delete tool only *asks*. The real
+delete happens after the user presses Confirm, without the AI.
+
+===== SCENE 6 - External integration =====
+For the external integration, I used a free, public exchange-rate API.
+It needs no account and no key. Mizan sends a normal HTTPS request, and gets back live rates in JSON,
+with the time they were last updated.
+This is the real response from the API. ... My client keeps it for one hour, and if the service
+can't be reached, the agent says so, instead of guessing a rate.
+
+===== SCENE 7 - Dashboard with sample data =====
+This is the dashboard. ... The earlier months are sample data, clearly labelled, so the charts
+have some history. ... Notice the Demo Mode label at the top.
+From here on, the AI's choices and wording are scripted, but every tool call, every saved
+transaction, and every exchange rate is real.
+
+===== SCENE 8 - Scenario 1, logging the day =====
+Let's try a normal day. ... I'll type: "I spent 150 SAR on groceries today."
+The agent calls the record tool. The transaction is saved under Food, Groceries, and the dashboard updates.
+Now in Arabic: "صرفت ٧٥ ريال على البنزين اليوم" — that means "I spent 75 riyals on fuel today."
+The reply is in Arabic, and it's filed under Transportation, Fuel.
+
+===== SCENE 9 - Clarification =====
+What if I leave something out? ... "I bought coffee today."
+There's no amount, so the agent asks me how much, instead of guessing.
+I'll say "18", and now it's saved.
+
+===== SCENE 10 - Live currency conversion =====
+Now the external API. ... I'll ask: "How much is 250 USD in riyals?"
+The agent calls the conversion tool, and the tool gets a real, live rate from the API.
+The card shows the rate, when it was updated, and where it came from.
+Next: "I paid 120 USD for an online course today."
+This time it converts first, using the live rate, and then records the amount in riyals,
+keeping the original dollars in the description.
+
+===== SCENE 11 - Scenario 2, understanding the month =====
+Now some questions. ... "How much did I spend this month?"
+The total is calculated by my code from the saved transactions.
+"Show my expenses by category." ... And here's the breakdown.
+If I open this section, you can see each step: the demo AI's choice, the tool call, and how long each took.
+
+===== SCENE 12 - Unusual spending and monthly report =====
+Let's say I spent a lot more than usual: "I spent 900 SAR on groceries today."
+The receipt shows a warning, because it's much higher than my normal grocery spending.
+"Generate my monthly report." ... I get income, spending, savings rate, and the unusual items.
+
+===== SCENE 13 - Delete with confirmation =====
+That 900 was a mistake, so I'll ask the agent to delete it.
+It doesn't delete anything yet. It shows the transaction and asks me to confirm.
+Only when I press Confirm is it removed.
+
+===== SCENE 14 - Testing =====
+I want to be clear about what is verified.
+Sixty-seven offline unit tests pass, including these demo scenarios.
+The exchange-rate API was tested with real calls.
+The AI replies in this video come from Demo Mode, so the Gemini connection itself was not
+tested in this recording.
+
+===== SCENE 15 - Challenges and solutions =====
+Some challenges: ... the original Gemini model was retired, so I upgraded the SDK.
+Google Sheets and cloud credentials were too heavy for a quick demo, so I switched to a local
+ledger and a public API with no key.
+And so the demo can run anywhere, I added Demo Mode, clearly labelled.
+
+===== SCENE 16 - Original vs Mizan and closing =====
+From the original open-source project, I kept the idea, the Gemini agent, and the transaction
+layout. ... I rebuilt the agent and added live currency conversion, questions, reports,
+unusual-spending checks, safe deleting, Arabic support and the new design, ... under the
+original MIT license. ... Thanks for watching.

@@ -1,177 +1,163 @@
-# 💰 Smart Finance Tracker
+# Mizan AI
 
-A modern, AI-powered expense tracking application built with Streamlit that helps you manage your personal finances through natural language input and intelligent categorization.
+**Your intelligent personal finance agent.**
 
-## ✨ Features
+*Mizan* (ميزان) means *balance*. Tell Mizan what you spent or earned in plain English or
+Arabic. It records the transaction, categorizes it, converts foreign currencies with **live
+exchange rates**, answers questions from your data, writes monthly reports and points out
+unusually high spending.
 
-### Core Features
-- 🤖 Natural Language Processing for expense/income entry
-  - Intelligent parsing of casual inputs like "Spent $50 on groceries yesterday"
-  - Automatic date detection from natural language
-  - Smart categorization of transactions
-- 💬 Chat-like interface for easy data entry
-- 📈 Google Sheets integration for reliable data storage
-- 📱 Responsive design for both desktop and mobile
+- **AI platform:** Google Gemini, using function calling (`google-genai` SDK)
+- **External integration:** live exchange rates from the public ExchangeRate-API endpoint
+  `open.er-api.com`. It's a real HTTPS request with no account and no API key
+- **Storage:** a local JSON ledger (`data/ledger.json`), pre-filled with clearly labelled sample history
+- **Stack:** Python 3.11+ · FastAPI · vanilla HTML/CSS/JS, with no front-end build step
+- **Default currency:** SAR · **Languages:** English and Arabic
 
-### Transaction Management
-- 💸 Support for multiple transaction types:
-  - Regular income and expenses
-  - Pending payments (To Pay)
-  - Pending receivables (To Receive)
-- 🏷️ Hierarchical categorization with categories and subcategories
-- 📝 Detailed transaction descriptions
-- 📅 Flexible date handling for both transaction and due dates
+> University MIS assignment: a proof of concept, not a commercial product. Built on the
+> MIT-licensed open-source project [Spritan/expense_tracker](https://github.com/Spritan/expense_tracker).
+> See [NOTICE.md](NOTICE.md) and [the comparison below](#original-project-vs-mizan-ai).
 
-### Analytics & Insights
-- 📊 Comprehensive financial analytics:
-  - Overview dashboard with key metrics
-  - Income analytics
-  - Expense analytics
-  - Pending transactions summary
-- 📈 Advanced visualizations:
-  - Monthly income vs expenses trends
-  - Category-wise breakdowns
-  - Top income sources and expense categories
-  - Weekly spending patterns
-- 💡 Smart insights:
-  - Weekday vs weekend spending analysis
-  - Fixed vs variable expense detection
-  - Week-of-month spending patterns
-- 📅 Flexible date filtering:
-  - All time view
-  - Yearly analysis
-  - Monthly analysis
-  - Custom date ranges
+---
 
-## 🚀 Getting Started
+## Demo Mode (no API keys)
 
-### Prerequisites
+Mizan runs **without any API key or configuration**. If `GEMINI_API_KEY` is not set, it starts in
+**Demo Mode**:
 
-1. **Python Environment:**
-   - Python 3.8 or higher
-   - pip package manager
+| | Demo Mode | With a Gemini key |
+|---|---|---|
+| AI decisions and reply wording | **Scripted** (`mizan/demo_llm.py`) | Gemini function calling |
+| Agent loop, tools, guardrails, ledger, totals, reports | Real | Real |
+| Exchange-rate API | Real HTTPS calls | Real HTTPS calls |
 
-2. **Google Cloud Setup:**
-   - Google account
-   - Google Cloud project
-   - Google Sheets API enabled
-   - Service account with appropriate permissions
+The UI shows a "Demo Mode · scripted AI" badge, the sidebar shows "AI engine · Demo mode", and
+every step-by-step trace says "demo AI (scripted)". The demo video was recorded in Demo Mode.
 
-3. **Gemini AI API:**
-   - Gemini AI API key (for natural language processing)
+## What the agent can do
 
-### Detailed Setup Process
+| Ask… | Mizan… |
+|---|---|
+| "I spent 150 SAR on groceries today." | Saves an expense (Food › Groceries, today) and shows a receipt |
+| "صرفت 75 ريال على البنزين اليوم." | Saves Transportation › Fuel and answers in Arabic |
+| "How much is 250 USD in riyals?" | **Calls the live exchange-rate API** and returns the amount, rate and update time |
+| "I paid 120 USD for an online course today." | Converts with the live rate, then records the **SAR** amount, noting the original USD |
+| "How much did I spend this month?" | Computes the total from the ledger (code does the maths, not the AI) |
+| "Show my expenses by category." | Category breakdown with shares |
+| "Generate my monthly report." | Totals, savings rate, comparison with last month, top expenses, unusual items |
+| "I bought groceries." | Asks how much. It never guesses an amount |
+| "Delete that transaction." | Shows **Confirm / Keep**. Nothing is deleted until you confirm |
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/Spritan/expense_tracker
-   cd expense_tracker
-   ```
+If the exchange-rate service can't be reached, Mizan says the live rate is unavailable and
+converts nothing. It never makes up a rate.
 
-2. **Install Dependencies:**
-   ```bash
-   pip install uv
-   uv sync
-   ```
+## Architecture
 
-3. **Google Cloud Platform Setup:**
-   a. Create a new project in Google Cloud Console
-   b. Enable the Google Sheets API:
-      - Go to APIs & Services > Library
-      - Search for "Google Sheets API"
-      - Click Enable
-   c. Create a service account:
-      - Go to APIs & Services > Credentials
-      - Click "Create Credentials" > "Service Account"
-      - Fill in the service account details
-      - Create and download the JSON key file
-   d. Set up Google Sheet:
-      - Create a new Google Sheet
-      - Share it with the service account email
-      - Note down the Sheet ID from the URL
+![Mizan AI architecture](docs/architecture.svg)
 
-4. **Environment Configuration:**
-   Create a `.env` file in the project root with:
-   ```
-   GOOGLE_SHEETS_CREDENTIALS=path/to/your/credentials.json
-   GOOGLE_SHEET_ID=your_google_sheet_id
-   GEMINI_API_KEY=your_gemini_api_key
-   ```
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · role, prompt and rules:
+[AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md).
 
-5. **Initialize Google Sheet:**
-   The application will automatically set up the required columns:
-   - Date
-   - Amount
-   - Type (Income/Expense/To Pay/To Receive)
-   - Category
-   - Subcategory
-   - Description
-   - Due Date (for pending transactions)
+## Quick start
 
-### Running the Application
+No configuration needed (Demo Mode). An optional free Gemini key switches the AI engine to Gemini ([SETUP.md](SETUP.md)):
 
-1. **Start the Application:**
-   ```bash
-   uv run streamlit run Home.py
-   ```
+```powershell
+uv sync
+uv run uvicorn mizan.server:app --port 8000
+```
 
-2. **First-Time Setup:**
-   - The application will automatically verify and initialize the Google Sheet structure
-   - You'll see a success message if everything is configured correctly
+Open <http://localhost:8000>.
 
-3. **Verify Installation:**
-   - Check if the chat interface appears
-   - Try adding a sample transaction
-   - Verify if the analytics tabs are working
+## Tests
 
-## 🔧 Configuration
+```powershell
+uv run pytest
+```
 
-### Transaction Categories
+67 offline tests, no API calls, including every Demo Mode video scenario. Results: [TEST_RESULTS.md](TEST_RESULTS.md).
 
-**Income Categories:**
-- Salary
-- Investments
-- Business
-- Other Income
+## Project structure
 
-**Expense Categories:**
-- Food & Dining
-- Shopping
-- Transportation
-- Bills & Utilities
-- Entertainment
-- Health & Wellness
-- Other Expenses
+```
+mizan/
+  agent.py        Gemini function-calling loop, confirmation handling, error rollback
+  tools.py        10 tool schemas + implementations with guardrails (incl. convert_currency)
+  fx.py           Exchange-rate API client (open.er-api.com, 1-hour cache, honest errors)
+  prompts.py      System instructions
+  storage.py      Local JSON ledger (atomic writes) + transaction model
+  sample_data.py  Clearly labelled sample history for the dashboard
+  analytics.py    Summaries, monthly report, unusual-spending rules
+  categories.py   Taxonomy + bilingual keyword categorizer
+  textnorm.py     Arabic digits, amount extraction, relative dates (EN/AR)
+  server.py       FastAPI app + static web UI
+web/              index.html, styles.css, app.js (hand-built SVG charts, no framework)
+scripts/          check_setup.py
+tests/            offline unit tests
+docs/             architecture diagram and notes
+video/            storyboard, narration, TTS prompt, Playwright recorder, Remotion project
+```
 
-### Pending Transaction Types
-- To Pay (for upcoming payments)
-- To Receive (for expected income)
+## Original project vs Mizan AI
 
-## 🤝 Contributing
+The original **Smart Finance Tracker** (Streamlit, Dec 2024) let a user type a sentence. Gemini
+then classified it with two free-text prompts, and a form let the user pick a subcategory before
+the row was saved to Google Sheets. A separate Streamlit page showed Plotly analytics.
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### Kept from the original
 
-## 📄 License
+- Natural-language entry with Gemini
+- The transaction model: Date, Amount, Type, Category, Subcategory, Description
+- Income / Expense / To Receive / To Pay types, base category taxonomy, relative dates
+- The "pending received" idea (now `settle_pending`)
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+### Changed on purpose
 
-## 🙏 Acknowledgments
+- **Storage:** the original used Google Sheets through a Google Cloud service account. For a
+  student proof of concept that setup was too heavy, so Mizan stores the same row model in a
+  local JSON file.
+- **External integration:** live currency conversion through a public exchange-rate API, a
+  real external call with zero setup.
 
-- Built with [Streamlit](https://streamlit.io/)
-- Powered by Google's Gemini AI
-- Uses Google Sheets API for data storage
-- Visualizations powered by Plotly
+### Problems found in the original (verified in its source, commit `aa35d8f`)
 
-## 💡 Support
+| # | Problem | Where | Fix in Mizan |
+|---|---|---|---|
+| 1 | Uses `gemini-1.5-flash` (retired by Google) via `google-generativeai` (deprecated SDK) | `Home.py` L31 | `google-genai` SDK, model configurable via `.env` |
+| 2 | Writes a `TEST` row on startup, then clears it. Clearing leaves an empty row | `Home.py` L159–175 | No test writes. Blank rows are skipped |
+| 3 | If Gemini returns a category not in the dictionary, the form raises `KeyError` | `Home.py` L889 | Category validation + keyword fallback + "Other" |
+| 4 | Startup failure calls `sys.exit(1)` inside Streamlit, so the user gets no explanation | `Home.py` L48 | App starts anyway and shows a setup banner |
+| 5 | Data cached for 5 min and never refreshed after a save | `Home.py` L293 | The dashboard refreshes after every change |
+| 6 | New chat messages are silently ignored while a form is open | `Home.py` L1083 | Every message is handled |
+| 7 | "Paid pending" not implemented (`NotImplementedError`) | `Home.py` L597 | `settle_pending` handles both directions |
+| 8 | Rows have no IDs, so nothing can be updated or deleted | data model | Every transaction has an ID |
+| 9 | Currency hard-coded as "Rs." | everywhere | SAR, plus live conversion from other currencies |
+| 10 | `typings/` stubs exceed Windows' 260-character path limit, so `git clone` fails to check out on Windows | repo | Folder removed (auto-generated, unused) |
 
-For support:
-1. Check the documentation above
-2. Open an issue in the GitHub repository
-3. Contact the maintainers
+### New in Mizan AI
 
-## 🔒 Security Note
+- **Agent architecture:** one Gemini function-calling loop with 10 tools replaces two free-text
+  prompts plus a manual form
+- **Live currency conversion** (external API) with the rate and its update time shown to the user
+- **Questions over data:** summaries, filtered queries, monthly reports; numbers come from code, not the LLM
+- **Unusual-spending detection** against the user's own history
+- **Update and delete** (delete requires a confirmation handled in code)
+- **Clarification:** asks for missing amounts; an amount must appear in the user's words or
+  come from a live conversion
+- **Arabic support:** Arabic-Indic digits, Arabic dates, Arabic keyword categories, Arabic replies
+- **New UI:** forest-green fintech design, balance-beam chart, receipt and exchange-rate cards,
+  tool-call trace, responsive down to mobile
+- **Demo Mode** (runs with no keys, clearly labelled)
+- **67 offline tests**; setup guide, agent instructions, architecture, demo materials
 
-- Never commit your `.env` file or credentials to version control
-- Keep your API keys and credentials secure
-- Regularly rotate your service account keys
-- Follow the principle of least privilege when setting up service accounts
+## Security
+
+- The only secret (`GEMINI_API_KEY`) lives in `.env` (git-ignored). The browser never receives it.
+- The log filter masks anything shaped like a Google API key.
+- The ledger (`data/`) is git-ignored. Deleting needs human confirmation.
+
+## License
+
+MIT. Original copyright © 2024 Smart Finance Tracker; modifications © 2026 Mizan AI
+contributors. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Exchange rates: "Rates By
+Exchange Rate API" (<https://www.exchangerate-api.com>).

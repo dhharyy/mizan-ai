@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mizan AI · Personal finance agent</title>
+  <meta name="description" content="Mizan AI - Your Intelligent Personal Finance Agent">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#overview" aria-label="Mizan AI home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Mizan <em>AI</em></span>
+        <span class="brand-ar" lang="ar">ميزان</span>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-link is-active" href="#overview" data-view="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a class="nav-link" href="#ledger" data-view="ledger"><svg><use href="#i-ledger"/></svg><span>Transactions</span></a>
+      <a class="nav-link" href="#insights" data-view="insights"><svg><use href="#i-insights"/></svg><span>Monthly report</span></a>
+      <a class="nav-link" href="#connection" data-view="connection"><svg><use href="#i-plug"/></svg><span>Connections</span></a>
+      <a class="nav-link nav-chat" href="#chat" data-view="chat"><svg><use href="#i-chat"/></svg><span>Ask Mizan</span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="conn" id="connFx" data-state="checking">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="conn-label">Exchange rates</span>
+        <span class="conn-state">Checking…</span>
+      </div>
+      <div class="conn" id="connLedger" data-state="checking">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="conn-label">Local ledger</span>
+        <span class="conn-state">Checking…</span>
+      </div>
+      <div class="conn" id="connGemini" data-state="checking">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="conn-label">AI engine</span>
+        <span class="conn-state">Checking…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Workspace -->
+  <main class="workspace" id="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow"><span id="periodEyebrow">Month to date</span> <span class="sample-pill" id="samplePill" hidden></span> <span class="demo-pill" id="demoPill" hidden title="AI replies are scripted for this demonstration. Tool calls, the ledger and exchange rates are real.">Demo Mode · scripted AI</span></p>
+        <h1 class="page-title" id="pageTitle">Overview</h1>
+      </div>
+      <button class="btn btn-ghost" id="refreshBtn" type="button" aria-label="Reload data">
+        <svg><use href="#i-refresh"/></svg><span>Sync</span>
+      </button>
+    </header>
+
+    <div class="setup-banner" id="setupBanner" hidden role="status"></div>
+
+    <!-- Overview -->
+    <section class="view is-active" id="view-overview" aria-labelledby="pageTitle">
+      <div class="beam-card card" id="beamCard">
+        <div class="beam-side beam-in">
+          <span class="beam-label">Money in</span>
+          <span class="beam-value num" id="kIncome">—</span>
+        </div>
+        <svg class="beam" id="beam" viewBox="0 -6 420 186" role="img" aria-label="Balance of income and expenses">
+          <g class="beam-stand">
+            <path d="M210 52 L210 132" />
+            <path d="M178 136 H242" />
+            <path d="M196 132 H224" />
+          </g>
+          <g class="beam-arm" id="beamArm">
+            <line x1="40" y1="52" x2="380" y2="52" />
+            <circle cx="210" cy="52" r="5" class="beam-pivot" />
+            <g class="pan" id="panLeft" transform="translate(40 52)">
+              <path d="M0 0 L-22 46 M0 0 L22 46" class="cord"/>
+              <path d="M-34 46 Q0 66 34 46 Z" class="pan-dish pan-in"/>
+            </g>
+            <g class="pan" id="panRight" transform="translate(380 52)">
+              <path d="M0 0 L-22 46 M0 0 L22 46" class="cord"/>
+              <path d="M-34 46 Q0 66 34 46 Z" class="pan-dish pan-out"/>
+            </g>
+          </g>
+        </svg>
+        <div class="beam-side beam-out">
+          <span class="beam-label">Money out</span>
+          <span class="beam-value num" id="kExpense">—</span>
+        </div>
+        <p class="beam-verdict" id="beamVerdict">Loading your ledger…</p>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi card"><span class="kpi-label">Net this month</span><span class="kpi-value num" id="kNet">—</span><span class="kpi-sub" id="kNetSub"></span></div>
+        <div class="kpi card"><span class="kpi-label">Savings rate</span><span class="kpi-value num" id="kRate">—</span><span class="kpi-sub">of income kept</span></div>
+        <div class="kpi card"><span class="kpi-label">Average daily spend</span><span class="kpi-value num" id="kDaily">—</span><span class="kpi-sub" id="kDailySub"></span></div>
+        <div class="kpi card"><span class="kpi-label">Pending</span><span class="kpi-value num" id="kPending">—</span><span class="kpi-sub" id="kPendingSub"></span></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card chart-card">
+          <div class="card-head"><h2>Income and spending</h2><span class="legend"><i class="sw sw-in"></i>Income <i class="sw sw-out"></i>Spending</span></div>
+          <div class="trend" id="trendChart"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h2>Where the money went</h2><span class="muted" id="catPeriod"></span></div>
+          <ol class="cats" id="catList"></ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Latest entries</h2><a class="link" href="#ledger" data-view="ledger">All transactions</a></div>
+        <div class="table-wrap"><table class="tx-table" id="recentTable"></table></div>
+      </div>
+    </section>
+
+    <!-- Ledger -->
+    <section class="view" id="view-ledger">
+      <div class="card">
+        <div class="ledger-tools">
+          <label class="field"><span class="sr-only">Search transactions</span>
+            <svg><use href="#i-search"/></svg>
+            <input id="ledgerSearch" type="search" placeholder="Search description, category or ID" dir="auto">
+          </label>
+          <div class="seg" role="tablist" aria-label="Filter by type">
+            <button class="seg-btn is-on" data-filter="all" type="button">All</button>
+            <button class="seg-btn" data-filter="Expense" type="button">Spending</button>
+            <button class="seg-btn" data-filter="Income" type="button">Income</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="tx-table" id="ledgerTable"></table></div>
+        <p class="muted small" id="ledgerCount"></p>
+      </div>
+    </section>
+
+    <!-- Insights / report -->
+    <section class="view" id="view-insights">
+      <div class="report" id="reportView"></div>
+    </section>
+
+    <!-- Connections -->
+    <section class="view" id="view-connection">
+      <div class="card conn-detail" id="connDetail"></div>
+    </section>
+  </main>
+
+  <!-- Agent panel -->
+  <aside class="agent" id="agent" aria-label="Mizan AI assistant">
+    <header class="agent-head">
+      <div class="agent-id">
+        <svg class="agent-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"/></svg>
+        <div>
+          <p class="agent-name">Mizan agent</p>
+          <p class="agent-model" id="agentModel">Gemini · live exchange rates</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="newChatBtn" type="button" aria-label="Start a new conversation" title="New conversation"><svg><use href="#i-plus"/></svg></button>
+    </header>
+
+    <div class="thread" id="thread" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <p class="welcome-title">Tell me what you spent or earned.</p>
+        <p class="welcome-sub">I record it in your ledger, sort it into a category, convert other currencies with live exchange rates, and answer questions from your data. English or Arabic both work.</p>
+        <div class="chips" id="chips">
+          <button class="chip" type="button">I spent 150 SAR on groceries today.</button>
+          <button class="chip" type="button">How much is 250 USD in riyals?</button>
+          <button class="chip" type="button">How much did I spend this month?</button>
+          <button class="chip" type="button" dir="rtl" lang="ar">صرفت 75 ريال على البنزين اليوم.</button>
+        </div>
+      </div>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <label for="input" class="sr-only">Message Mizan</label>
+      <textarea id="input" rows="1" dir="auto" placeholder="e.g. Paid 42 SAR for coffee yesterday" maxlength="2000"></textarea>
+      <button class="send" id="sendBtn" type="submit" aria-label="Send message"><svg><use href="#i-send"/></svg></button>
+    </form>
+    <p class="composer-note" id="composerNote">Amounts in SAR. Deleting always asks you to confirm first.</p>
+  </aside>
+</div>
+
+<!-- Icon sprite (Lucide-style strokes) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="M16 5v20M9 27h14M5 10h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 10l-3.2 7.5a3.4 3.4 0 0 0 6.4 0Z M27 10l-3.2 7.5a3.4 3.4 0 0 0 6.4 0Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="10" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-insights" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0Z M12 17v5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

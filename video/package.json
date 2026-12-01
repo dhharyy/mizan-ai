@@ -1,0 +1,22 @@
+{
+  "name": "mizan-ai-video",
+  "private": true,
+  "description": "Mizan AI demo video: Playwright recorder + Remotion composition",
+  "type": "module",
+  "scripts": {
+    "record": "node record/record.mjs",
+    "studio": "remotion studio remotion/src/index.ts",
+    "render:silent": "remotion render remotion/src/index.ts MizanDemo out/DEMO_VIDEO_SILENT.mp4 --codec=h264 --crf=18",
+    "render:final": "remotion render remotion/src/index.ts MizanDemo out/DEMO_VIDEO_NARRATED.mp4 --codec=h264 --crf=18 --props={\"withAudio\":true}"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@types/react": "19.2.2",
+    "playwright": "1.56.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548",
+    "typescript": "5.9.3"
+  }
+}

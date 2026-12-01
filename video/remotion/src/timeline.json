@@ -1,0 +1,150 @@
+{
+  "fps": 30,
+  "total_seconds": 509.97,
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Intro",
+      "start": 0.0,
+      "seconds": 16.0,
+      "frames": 480,
+      "voice_seconds": 9.53,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 2,
+      "title": "The problem",
+      "start": 16.0,
+      "seconds": 36.2,
+      "frames": 1086,
+      "voice_seconds": 33.21,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 3,
+      "title": "AI platform and Demo Mode",
+      "start": 52.2,
+      "seconds": 46.8,
+      "frames": 1404,
+      "voice_seconds": 43.8,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 4,
+      "title": "Architecture and configuration",
+      "start": 99.0,
+      "seconds": 43.03,
+      "frames": 1291,
+      "voice_seconds": 40.02,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 5,
+      "title": "System prompt and agent logic",
+      "start": 142.03,
+      "seconds": 46.0,
+      "frames": 1380,
+      "voice_seconds": 43.0,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 6,
+      "title": "External integration",
+      "start": 188.03,
+      "seconds": 36.27,
+      "frames": 1088,
+      "voice_seconds": 33.26,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 7,
+      "title": "Dashboard with sample data",
+      "start": 224.3,
+      "seconds": 27.77,
+      "frames": 833,
+      "voice_seconds": 24.75,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 8,
+      "title": "Scenario 1, logging the day",
+      "start": 252.07,
+      "seconds": 33.67,
+      "frames": 1010,
+      "voice_seconds": 30.66,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 9,
+      "title": "Clarification",
+      "start": 285.73,
+      "seconds": 19.67,
+      "frames": 590,
+      "voice_seconds": 16.67,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 10,
+      "title": "Live currency conversion",
+      "start": 305.4,
+      "seconds": 41.27,
+      "frames": 1238,
+      "voice_seconds": 38.27,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 11,
+      "title": "Scenario 2, understanding the month",
+      "start": 346.67,
+      "seconds": 30.63,
+      "frames": 919,
+      "voice_seconds": 27.63,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 12,
+      "title": "Unusual spending and monthly report",
+      "start": 377.3,
+      "seconds": 27.83,
+      "frames": 835,
+      "voice_seconds": 22.62,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 13,
+      "title": "Delete with confirmation",
+      "start": 405.13,
+      "seconds": 22.87,
+      "frames": 686,
+      "voice_seconds": 17.99,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 14,
+      "title": "Testing",
+      "start": 428.0,
+      "seconds": 26.9,
+      "frames": 807,
+      "voice_seconds": 23.9,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 15,
+      "title": "Challenges and solutions",
+      "start": 454.9,
+      "seconds": 29.03,
+      "frames": 871,
+      "voice_seconds": 26.03,
+      "voice_offset": 1.0
+    },
+    {
+      "scene": 16,
+      "title": "Original vs Mizan and closing",
+      "start": 483.93,
+      "seconds": 26.03,
+      "frames": 781,
+      "voice_seconds": 23.05,
+      "voice_offset": 1.0
+    }
+  ]
+}

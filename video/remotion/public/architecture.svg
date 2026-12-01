@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#43463F"/></marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2E6A51"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#AE4330"/></marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#18201C}
+      .s{font-size:12.5px;fill:#43463F}
+      .m{font-family:IBM Plex Mono,Consolas,monospace;font-size:11.5px;fill:#43463F}
+      .lbl{font-size:12px;fill:#43463F}
+      .cap{font-size:11px;letter-spacing:.08em;fill:#6B6E67;font-weight:600}
+      .box{fill:#FCFBF8;stroke:#D3CFC4;stroke-width:1.2}
+      .ext{fill:#0F3226}
+      .w{fill:#fff}
+      .wl{fill:#B8CABF;font-size:12px}
+      .line{stroke:#43463F;stroke-width:1.4;fill:none}
+      .lg{stroke:#2E6A51;stroke-width:1.6;fill:none}
+      .lr{stroke:#AE4330;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#F5F3EE"/>
+  <text x="40" y="48" font-size="24" font-weight="500" fill="#18201C" font-family="Readex Pro, Segoe UI, sans-serif">Mizan AI — agent architecture</text>
+  <text x="40" y="72" class="s">One user message → Gemini plans tool calls → validated tools use the local ledger or the live exchange-rate API → Gemini answers.</text>
+
+  <!-- zones -->
+  <text x="40" y="112" class="cap">BROWSER</text>
+  <text x="330" y="112" class="cap">MIZAN SERVER (PYTHON · FASTAPI) — runs on your machine</text>
+  <text x="1010" y="112" class="cap">EXTERNAL SERVICES</text>
+  <rect x="318" y="122" width="660" height="560" rx="18" fill="none" stroke="#D3CFC4" stroke-dasharray="4 5"/>
+
+  <!-- Browser -->
+  <rect x="40" y="130" width="240" height="250" rx="14" class="box"/>
+  <text x="60" y="160" class="t">Web interface</text>
+  <text x="60" y="182" class="s">HTML · CSS · JavaScript</text>
+  <text x="60" y="212" class="s">• Agent chat (EN / AR)</text>
+  <text x="60" y="232" class="s">• Dashboard: balance beam,</text>
+  <text x="72" y="250" class="s">trend, categories</text>
+  <text x="60" y="270" class="s">• Transactions, monthly report</text>
+  <text x="60" y="290" class="s">• Receipt cards + tool trace</text>
+  <text x="60" y="310" class="s">• Confirm / Keep buttons</text>
+  <text x="60" y="345" class="m">No API keys in the browser</text>
+
+  <rect x="40" y="420" width="240" height="120" rx="14" class="box"/>
+  <text x="60" y="450" class="t">User</text>
+  <text x="60" y="474" class="s">“I spent 150 SAR on</text>
+  <text x="60" y="492" class="s">groceries today.”</text>
+  <text x="260" y="516" class="s" direction="rtl">صرفت 75 ريال على البنزين</text>
+  <path d="M160 420 V384" class="line" marker-end="url(#ar)"/>
+
+  <!-- API -->
+  <rect x="340" y="140" width="200" height="140" rx="14" class="box"/>
+  <text x="358" y="168" class="t">HTTP API</text>
+  <text x="358" y="192" class="m">POST /api/chat</text>
+  <text x="358" y="210" class="m">POST /api/confirm</text>
+  <text x="358" y="228" class="m">POST /api/cancel</text>
+  <text x="358" y="246" class="m">GET  /api/dashboard</text>
+  <text x="358" y="264" class="m">GET  /api/health</text>
+  <path d="M280 210 H336" class="line" marker-end="url(#ar)"/>
+  <path d="M336 240 H284" class="line" marker-end="url(#ar)"/>
+  <text x="288" y="202" class="lbl">JSON</text>
+
+  <!-- Agent loop -->
+  <rect x="580" y="140" width="380" height="210" rx="14" fill="#E2ECE5" stroke="#2E6A51" stroke-width="1.4"/>
+  <text x="600" y="168" class="t">MizanAgent loop  (agent.py)</text>
+  <text x="600" y="192" class="s">1. Deterministic pre-check: pending “yes / نعم / no”</text>
+  <text x="600" y="212" class="s">2. Send history + system prompt + 10 tool schemas</text>
+  <text x="600" y="232" class="s">3. Gemini returns function calls → run tools</text>
+  <text x="600" y="252" class="s">4. Send tool results back → repeat (max 6 steps)</text>
+  <text x="600" y="272" class="s">5. Final text + UI events + tool trace</text>
+  <text x="600" y="300" class="m">prompts.py: role, rules, language, taxonomy</text>
+  <text x="600" y="320" class="m">On Gemini error: roll back turn, say so</text>
+  <path d="M540 200 H576" class="line" marker-end="url(#ar)"/>
+
+  <!-- Tools -->
+  <rect x="340" y="390" width="400" height="270" rx="14" class="box"/>
+  <text x="358" y="418" class="t">Tools + guardrails  (tools.py)</text>
+  <text x="358" y="442" class="m">convert_currency   record_transaction</text>
+  <text x="358" y="460" class="m">get_spending_summary   query_transactions</text>
+  <text x="358" y="478" class="m">generate_monthly_report   detect_unusual_spending</text>
+  <text x="358" y="496" class="m">update_transaction   request_delete_transactions</text>
+  <text x="358" y="514" class="m">list_pending   settle_pending</text>
+  <text x="358" y="544" class="s">• Amount must appear in the user’s own words</text>
+  <text x="358" y="564" class="s">• Other currencies: convert with the live rate first</text>
+  <text x="358" y="584" class="s">• Category validated → bilingual keyword fallback</text>
+  <text x="358" y="604" class="s">• Delete = request only; code deletes after Confirm</text>
+  <text x="358" y="624" class="s">• API/storage failure → ok:false, nothing faked</text>
+  <text x="358" y="644" class="s">• Duplicate call in one turn is written once</text>
+  <path d="M700 350 V386" class="line" marker-end="url(#ar)"/>
+  <path d="M640 386 V354" class="line" marker-end="url(#ar)"/>
+  <text x="708" y="374" class="lbl">calls</text>
+  <text x="586" y="374" class="lbl">results</text>
+
+  <!-- Analytics + store -->
+  <rect x="770" y="390" width="190" height="120" rx="14" class="box"/>
+  <text x="788" y="418" class="t">Local ledger</text>
+  <text x="788" y="440" class="s">data/ledger.json</text>
+  <text x="788" y="458" class="s">atomic writes, IDs,</text>
+  <text x="788" y="476" class="s">labelled sample data</text>
+  <text x="788" y="496" class="m">storage.py</text>
+
+  <rect x="770" y="530" width="190" height="130" rx="14" class="box"/>
+  <text x="788" y="558" class="t">FX client</text>
+  <text x="788" y="580" class="s">HTTPS GET, 10 s timeout</text>
+  <text x="788" y="598" class="s">1-hour cache</text>
+  <text x="788" y="616" class="s">errors → FxError</text>
+  <text x="788" y="640" class="m">fx.py</text>
+  <path d="M740 470 H766" class="line" marker-end="url(#ar)"/>
+  <path d="M740 600 H766" class="line" marker-end="url(#ar)"/>
+
+  <!-- External: Gemini -->
+  <rect x="1010" y="140" width="230" height="170" rx="14" class="ext"/>
+  <text x="1030" y="170" class="t" fill="#fff" style="fill:#fff">AI engine: Gemini API</text>
+  <text x="1030" y="194" class="wl">google-genai SDK</text>
+  <text x="1030" y="214" class="wl">Function calling</text>
+  <text x="1030" y="234" class="wl">temperature 0.2</text>
+  <text x="1030" y="254" class="wl">Understands EN + AR,</text>
+  <text x="1030" y="272" class="wl">plans which tool to call</text>
+  <text x="1030" y="296" font-size="11.5" fill="#C9A45F" font-family="IBM Plex Mono,Consolas,monospace">No key → Demo Mode (scripted)</text>
+  <path d="M960 215 H1006" class="lg" marker-end="url(#arG)"/>
+  <path d="M1006 245 H964" class="lg" marker-end="url(#arG)"/>
+
+  <!-- External: Sheets -->
+  <rect x="1010" y="470" width="230" height="190" rx="14" class="ext"/>
+  <text x="1030" y="500" class="t" style="fill:#fff">Exchange-rate API</text>
+  <text x="1030" y="524" class="wl">open.er-api.com/v6/latest</text>
+  <text x="1030" y="550" class="wl">ExchangeRate-API open access</text>
+  <text x="1030" y="568" class="wl">No account, no API key</text>
+  <text x="1030" y="586" class="wl">Live rates, updated daily</text>
+  <text x="1030" y="610" class="wl">e.g. USD → SAR, EUR → SAR</text>
+  <text x="1030" y="628" class="wl">JSON response</text>
+  <text x="1030" y="648" font-size="11.5" fill="#C9A45F" font-family="IBM Plex Mono,Consolas,monospace">real HTTPS request</text>
+  <path d="M960 585 H1006" class="lg" marker-end="url(#arG)"/>
+  <path d="M1006 615 H964" class="lg" marker-end="url(#arG)"/>
+
+  <!-- confirm path -->
+  <rect x="340" y="296" width="200" height="54" rx="10" fill="#F6E6E0" stroke="#E8C4B9"/>
+  <text x="352" y="318" font-size="11.5" fill="#AE4330" font-weight="600">Delete confirmation</text>
+  <text x="352" y="336" font-size="11" fill="#5E2418">/api/confirm → delete. No AI step.</text>
+  <path d="M540 323 Q760 323 766 430" class="lr" marker-end="url(#arR)"/>
+</svg>

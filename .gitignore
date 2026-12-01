@@ -5,8 +5,32 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
 
 # Virtual environments
 .venv
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+credentials/
+*service-account*.json
 /rugged-choir-398914-e074525cfd1e.json
-/.env
+
+# Node / video tooling
+node_modules/
+video/remotion/out/
+video/remotion/public/recordings/*.webm
+
+# Local ledger (contains personal finance data)
+data/
+
+# Rendered / recorded media (the demo video is published as a GitHub release asset)
+*.mp4
+*.webm
+*.wav
+video/out/
+video/remotion/public/audio/
+test_results/
+.pytest_cache/
