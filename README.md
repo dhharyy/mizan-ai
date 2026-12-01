@@ -14,6 +14,8 @@ unusually high spending.
 - **Stack:** Python 3.11+ · FastAPI · vanilla HTML/CSS/JS, with no front-end build step
 - **Default currency:** SAR · **Languages:** English and Arabic
 
+**Demo video** (silent, 8:30, recorded in Demo Mode): [Releases → v1.0](https://github.com/dhharyy/mizan-ai/releases/tag/v1.0)
+
 > University MIS assignment: a proof of concept, not a commercial product. Built on the
 > MIT-licensed open-source project [Spritan/expense_tracker](https://github.com/Spritan/expense_tracker).
 > See [NOTICE.md](NOTICE.md) and [the comparison below](#original-project-vs-mizan-ai).
